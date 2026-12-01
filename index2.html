@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Restaurant des Champs | Cocody Angré, Abidjan</title>
+  <meta name="description" content="L'espace gastronomique et de loisirs à Cocody Angré. Cadre splendide, cuisine raffinée africaine et internationale, ouvert 24h/24." />
+  <meta property="og:title" content="Le Restaurant des Champs | Abidjan" />
+  <meta property="og:description" content="Découvrez notre cadre exceptionnel et notre cuisine gastronomique à Angré 7ème tranche." />
+  <meta property="og:type" content="website" />
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cream: '#FAF8F5',
+              beige: '#F4EFEA',
+              sand: '#EAE2D8',
+              sage: '#556B2F',
+              'sage-dark': '#3F5022',
+              gold: '#C5A059',
+              'gold-light': '#D4AF37',
+              dark: '#1C1C1C',
+              muted: '#666666'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF8F5;
+      color: #1C1C1C;
+    }
+    .hero-bg {
+      background: linear-gradient(rgba(28, 28, 28, 0.65), rgba(28, 28, 28, 0.65)), url('imagerestodeschamps/imagedefong.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    .scroll-mt-28 {
+      scroll-margin-top: 7rem;
+    }
+  </style>
+</head>
+<body class="bg-brand-cream text-brand-dark antialiased selection:bg-brand-sage selection:text-white">
+
+  <!-- 1. NAVIGATION BAR (HEADER) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#EAE2D8] transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-brand-sage flex items-center justify-center text-white font-bold shadow-md transition-transform group-hover:scale-105">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-lg font-bold tracking-tight text-brand-dark leading-tight">Le Restaurant</span>
+          <span class="text-xs font-medium tracking-widest text-brand-sage uppercase">des Champs</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-muted">
+        <a href="#home" class="hover:text-brand-sage transition-colors">Accueil</a>
+        <a href="#about" class="hover:text-brand-sage transition-colors">À propos</a>
+        <a href="#services" class="hover:text-brand-sage transition-colors">Services</a>
+        <a href="#menu" class="hover:text-brand-sage transition-colors">Menu</a>
+        <a href="#gallery" class="hover:text-brand-sage transition-colors">Galerie</a>
+        <a href="#contact" class="hover:text-brand-sage transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right CTA Button -->
+      <div class="hidden md:flex items-center gap-4">
+        <a href="#reservation" class="bg-brand-sage hover:bg-brand-sage-dark text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+          <span>Réserver</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg text-brand-dark hover:bg-brand-beige focus:outline-none" aria-label="Menu">
+        <svg id="menu-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-brand-cream border-b border-brand-sand shadow-xl py-6 px-6 transition-all">
+      <div class="flex flex-col gap-4 text-base font-medium text-brand-dark">
+        <a href="#home" class="mobile-link hover:text-brand-sage py-1 border-b border-brand-sand/50">Accueil</a>
+        <a href="#about" class="mobile-link hover:text-brand-sage py-1 border-b border-brand-sand/50">À propos</a>
+        <a href="#services" class="mobile-link hover:text-brand-sage py-1 border-b border-brand-sand/50">Services</a>
+        <a href="#menu" class="mobile-link hover:text-brand-sage py-1 border-b border-brand-sand/50">Menu</a>
+        <a href="#gallery" class="mobile-link hover:text-brand-sage py-1 border-b border-brand-sand/50">Galerie</a>
+        <a href="#contact" class="mobile-link hover:text-brand-sage py-1 border-b border-brand-sand/50">Contact</a>
+        <a href="#reservation" class="mobile-link mt-2 bg-brand-sage text-white text-center py-3 rounded-xl font-semibold shadow">Réserver une table</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. SECTION ACCUEIL (HERO) -->
+  <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-center px-4 pt-20 scroll-mt-28">
+    <div class="max-w-4xl mx-auto py-20 text-white">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-wide mb-6 border border-white/20">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Ouvert 24h/24 à Cocody Angré (7ème tranche)</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+        L'espace gastronomique et de loisirs à Cocody
+      </h1>
+      <p class="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+        Plongez dans un cadre splendide et photogénique. Savourez l'excellence de la cuisine africaine et internationale dans une ambiance conviviale et chaleureuse.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#menu" class="w-full sm:w-auto bg-brand-gold hover:bg-amber-600 text-white px-8 py-4 rounded-full font-semibold shadow-lg transition-all transform hover:-translate-y-1 text-center">
+          Voir le menu
+        </a>
+        <a href="https://wa.me/2250767432872?text=Bonjour,%20je%20souhaite%20avoir%20des%20informations%20sur%20le%20Restaurant%20des%20Champs." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-full font-semibold shadow-lg transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+          <span>Nous contacter sur WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECTION À PROPOS -->
+  <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 bg-white scroll-mt-28">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Images / Cadre photogénique -->
+        <div class="relative">
+          <div class="absolute -inset-4 bg-brand-sand/40 rounded-3xl -z-10 transform -rotate-2"></div>
+          <img src="imagerestodeschamps/accuei.jpg" alt="Le Restaurant des Champs Cadre" class="rounded-2xl shadow-xl w-full h-[450px] object-cover" />
+          <div class="absolute -bottom-6 -right-6 bg-brand-sage text-white p-6 rounded-2xl shadow-lg hidden sm:block max-w-xs">
+            <p class="text-xs uppercase tracking-widest font-semibold text-brand-beige mb-1">Ambiance unique</p>
+            <p class="text-sm font-medium">Miroirs décoratifs, parapluies design et espaces verdoyants pour immortaliser vos moments.</p>
+          </div>
+        </div>
+
+        <!-- Texte -->
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-sage bg-brand-beige px-3 py-1 rounded-full">À propos de nous</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-dark mt-4 mb-6">
+            Un havre de paix et de convivialité à Angré (7ème tranche)
+          </h2>
+          <p class="text-brand-muted text-base sm:text-lg leading-relaxed mb-6">
+            Situé au cœur de Cocody Angré 7ème tranche, <strong>Le Restaurant des Champs</strong> vous invite à vivre une expérience hors du commun. Plus qu'un simple restaurant, c'est un véritable espace de détente et de loisirs pensé pour votre bien-être.
+          </p>
+          <p class="text-brand-muted text-base sm:text-lg leading-relaxed mb-8">
+            Notre cadre haut de gamme, photogénique et soigné (orné de miroirs élégants, de parapluies suspendus design et d'une verdure luxuriante) offre le décor parfait pour vos déjeuners d'affaires, dîners romantiques ou moments entre amis, le tout ouvert <strong>24h/24</strong>.
+          </p>
+          <div class="grid grid-cols-2 gap-6 pt-4 border-t border-brand-sand">
+            <div>
+              <p class="text-3xl font-extrabold text-brand-sage mb-1">24h/24</p>
+              <p class="text-sm text-brand-muted">Ouvert tous les jours sans exception</p>
+            </div>
+            <div>
+              <p class="text-3xl font-extrabold text-brand-gold mb-1">100%</p>
+              <p class="text-sm text-brand-muted">Cadre photogénique & sécurisé</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECTION SERVICES -->
+  <section id="services" class="py-24 px-4 sm:px-6 lg:px-8 bg-brand-cream scroll-mt-28">
+    <div class="max-w-7xl mx-auto text-center mb-16">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-sage bg-brand-beige px-3 py-1 rounded-full">Nos prestations</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-4">Conçu pour votre confort</h2>
+      <p class="text-brand-muted max-w-xl mx-auto mt-2">Profitez de services haut de gamme adaptés à toutes vos envies, à toute heure du jour et de la nuit.</p>
+    </div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Card 1: Sur place -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-brand-sand/60 text-left group">
+        <div class="w-14 h-14 rounded-xl bg-brand-beige flex items-center justify-center text-brand-sage mb-6 group-hover:bg-brand-sage group-hover:text-white transition-colors">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-brand-dark mb-2">Sur place</h3>
+        <p class="text-brand-muted text-sm leading-relaxed">
+          Installez-vous confortablement dans notre salle climatisée ou sur notre terrasse extérieure au décor enchanteur.
+        </p>
+      </div>
+
+      <!-- Card 2: Livraison -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-brand-sand/60 text-left group">
+        <div class="w-14 h-14 rounded-xl bg-brand-beige flex items-center justify-center text-brand-sage mb-6 group-hover:bg-brand-sage group-hover:text-white transition-colors">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 100 2 1 1 0 000-2zm6 0a1 1 0 100 2 1 1 0 000-2z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-brand-dark mb-2">Livraison</h3>
+        <p class="text-brand-muted text-sm leading-relaxed">
+          Service de livraison rapide et soigné à domicile ou au bureau dans tout Cocody et Abidjan.
+        </p>
+      </div>
+
+      <!-- Card 3: À emporter -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-brand-sand/60 text-left group">
+        <div class="w-14 h-14 rounded-xl bg-brand-beige flex items-center justify-center text-brand-sage mb-6 group-hover:bg-brand-sage group-hover:text-white transition-colors">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-brand-dark mb-2">À emporter</h3>
+        <p class="text-brand-muted text-sm leading-relaxed">
+          Commandez à l'avance par WhatsApp et récupérez vos plats chauds et savoureux sans attente.
+        </p>
+      </div>
+
+      <!-- Card 4: Parking gratuit -->
+      <div class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-brand-sand/60 text-left group">
+        <div class="w-14 h-14 rounded-xl bg-brand-beige flex items-center justify-center text-brand-sage mb-6 group-hover:bg-brand-sage group-hover:text-white transition-colors">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-brand-dark mb-2">Parking gratuit</h3>
+        <p class="text-brand-muted text-sm leading-relaxed">
+          Un vaste parking sécurisé mis gracieusement à la disposition de notre chère clientèle.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MENU PREVIEW SECTION -->
+  <section id="menu" class="py-24 px-4 sm:px-6 lg:px-8 bg-white scroll-mt-28">
+    <div class="max-w-7xl mx-auto text-center mb-16">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-sage bg-brand-beige px-3 py-1 rounded-full">Notre Carte</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-4">Délices & Saveurs</h2>
+      <p class="text-brand-muted max-w-xl mx-auto mt-2">Une sélection raffinée de mets africains authentiques et de spécialités gourmandes.</p>
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Item 1 -->
+      <div class="flex items-center gap-4 p-4 rounded-xl bg-brand-cream border border-brand-sand/50">
+        <img src="imagerestodeschamps/rizsoumara.jpg" alt="Riz Soumara" class="w-20 h-20 rounded-lg object-cover flex-shrink-0 shadow" />
+        <div class="flex-grow">
+          <div class="flex justify-between items-baseline mb-1">
+            <h3 class="font-bold text-lg text-brand-dark">Riz Soumara Royal</h3>
+            <span class="font-extrabold text-brand-sage">6 500 FCFA</span>
+          </div>
+          <p class="text-xs text-brand-muted leading-relaxed">Le plat traditionnel par excellence, préparé avec des ingrédients frais et une sauce parfumée aux notes locales.</p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="flex items-center gap-4 p-4 rounded-xl bg-brand-cream border border-brand-sand/50">
+        <img src="imagerestodeschamps/poulet.jpg" alt="Grillades" class="w-20 h-20 rounded-lg object-cover flex-shrink-0 shadow" />
+        <div class="flex-grow">
+          <div class="flex justify-between items-baseline mb-1">
+            <h3 class="font-bold text-lg text-brand-dark">Poulet Grillé des Champs</h3>
+            <span class="font-extrabold text-brand-sage">7 000 FCFA</span>
+          </div>
+          <p class="text-xs text-brand-muted leading-relaxed">Poulet fermier mariné aux épices secrètes du chef, braisé à point et servi avec aloko ou attiéké.</p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="flex items-center gap-4 p-4 rounded-xl bg-brand-cream border border-brand-sand/50">
+        <img src="imagerestodeschamps/koctail.jpg" alt="Cocktail" class="w-20 h-20 rounded-lg object-cover flex-shrink-0 shadow" />
+        <div class="flex-grow">
+          <div class="flex justify-between items-baseline mb-1">
+            <h3 class="font-bold text-lg text-brand-dark">Cocktail Tropical Signature</h3>
+            <span class="font-extrabold text-brand-sage">3 500 FCFA</span>
+          </div>
+          <p class="text-xs text-brand-muted leading-relaxed">Mélange rafraîchissant de fruits frais tropicaux, menthe et jus pressés maison.</p>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="flex items-center gap-4 p-4 rounded-xl bg-brand-cream border border-brand-sand/50">
+        <img src="imagerestodeschamps/attieke.jpg" alt="Spécialité" class="w-20 h-20 rounded-lg object-cover flex-shrink-0 shadow" />
+        <div class="flex-grow">
+          <div class="flex justify-between items-baseline mb-1">
+            <h3 class="font-bold text-lg text-brand-dark">Attiéké Poisson Braisé</h3>
+            <span class="font-extrabold text-brand-sage">8 000 FCFA</span>
+          </div>
+          <p class="text-xs text-brand-muted leading-relaxed">Carpe fraîche du jour grillée au feu de bois, accompagnée d'attiéké fin et de crudités croquantes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="https://wa.me/2250767432872?text=Bonjour,%20je%20souhaite%20consulter%20le%20menu%20complet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-brand-dark text-white hover:bg-brand-sage px-8 py-3.5 rounded-full font-semibold text-sm transition-colors shadow">
+        <span>Demander le menu complet sur WhatsApp</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. SECTION GALERIE -->
+  <section id="gallery" class="py-24 px-4 sm:px-6 lg:px-8 bg-brand-cream scroll-mt-28">
+    <div class="max-w-7xl mx-auto text-center mb-16">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-sage bg-brand-beige px-3 py-1 rounded-full">Immersion</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-4">Notre Galerie Photos</h2>
+      <p class="text-brand-muted max-w-xl mx-auto mt-2">Un coup d'œil sur notre cadre enchanteur et nos créations culinaires.</p>
+    </div>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Photo 1 -->
+      <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 bg-brand-sand">
+        <img src="imagerestodeschamps/decor.jpg" alt="Notre cadre" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-95 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
+          <p class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Décoration</p>
+          <h3 class="text-lg font-bold">Notre cadre</h3>
+        </div>
+      </div>
+
+      <!-- Photo 2 -->
+      <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 bg-brand-sand">
+        <img src="imagerestodeschamps/rizsoumara.jpg" alt="Riz Soumara" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-95 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
+          <p class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Gastronomie</p>
+          <h3 class="text-lg font-bold">Riz Soumara</h3>
+        </div>
+      </div>
+
+      <!-- Photo 3 -->
+      <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 bg-brand-sand">
+        <img src="imagerestodeschamps/koctail.jpg" alt="Cocktails" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-95 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
+          <p class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Bar & Loisirs</p>
+          <h3 class="text-lg font-bold">Cocktails</h3>
+        </div>
+      </div>
+
+      <!-- Photo 4 -->
+      <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 bg-brand-sand">
+        <img src="imagerestodeschamps/ambiance1.jpg" alt="Ambiance" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-95 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
+          <p class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Atmosphère</p>
+          <h3 class="text-lg font-bold">Ambiance</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SECTION CONTACT & RÉSERVATION -->
+  <div id="contact" class="scroll-mt-28"></div>
+  <section id="reservation" class="py-24 px-4 sm:px-6 lg:px-8 bg-brand-sage text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-brand-beige bg-white/10 px-4 py-1.5 rounded-full inline-block mb-6 border border-white/20">
+        Réservation & Contact
+      </span>
+      <h2 class="text-3xl sm:text-5xl font-extrabold mb-6 tracking-tight">Réservez votre table</h2>
+      <p class="text-lg text-brand-beige max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+        Vivez une expérience inoubliable au Restaurant des Champs. Pour garantir votre place ou préparer votre accueil, contactez-nous directement en un clic.
+      </p>
+      
+      <div class="bg-white text-brand-dark p-8 sm:p-12 rounded-3xl shadow-2xl max-w-xl mx-auto border border-brand-sand">
+        <div class="mb-8">
+          <p class="text-sm text-brand-muted uppercase tracking-wider font-semibold mb-2">Service Réservation & Commandes</p>
+          <a href="tel:+2250767432872" class="text-2xl sm:text-3xl font-extrabold text-brand-dark hover:text-brand-sage transition-colors">
+            +225 07 67 43 2872
+          </a>
+          <p class="text-xs text-brand-muted mt-2">Disponibilité 24h/24 et 7j/7</p>
+        </div>
+
+        <a href="https://wa.me/2250767432872?text=Bonjour,%20je%20souhaite%20réserver%20une%20table%20au%20Restaurant%20des%20Champs." target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-8 rounded-2xl shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 text-lg">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+          <span>Réserver sur WhatsApp</span>
+        </a>
+
+        <div class="mt-6 flex items-center justify-center gap-2 text-xs text-brand-muted">
+          <svg class="w-4 h-4 text-brand-sage" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span>Confirmation instantanée via WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PIED DE PAGE (FOOTER) -->
+  <footer class="bg-brand-dark text-white py-12 px-4 sm:px-6 lg:px-8 border-t border-brand-sand/10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-brand-sage flex items-center justify-center text-white font-bold text-sm">
+          R
+        </div>
+        <div>
+          <span class="font-bold text-base tracking-tight">Le Restaurant des Champs</span>
+          <p class="text-xs text-gray-400">Cocody Angré, Abidjan - Côte d'Ivoire</p>
+        </div>
+      </div>
+
+      <div class="text-xs text-gray-400 text-center md:text-left">
+        Le Restaurant des Champs - Cocody Angré, Abidjan • © 2026. Tous droits réservés.
+      </div>
+
+      <!-- Social Links -->
+      <div class="flex items-center gap-4">
+        <a href="https://wa.me/2250767432872?text=Bonjour,%20je%20vous%20contacte%20depuis%20le%20site%20web." target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-sage flex items-center justify-center transition-colors text-white" aria-label="WhatsApp">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-sage flex items-center justify-center transition-colors text-white" aria-label="Instagram">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-sage flex items-center justify-center transition-colors text-white" aria-label="Facebook">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.37 14.5 5 15.5 5H18V0h-3.808C10.592 0 9 1.582 9 4.615V8z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript for Mobile Menu Toggle -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Navbar shadow on scroll
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 20) {
+        navbar.classList.add('shadow-md');
+      } else {
+        navbar.classList.remove('shadow-md');
+      }
+    });
+  </script>
+
+</body>
+</html>
