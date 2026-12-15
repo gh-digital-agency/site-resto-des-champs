@@ -47,7 +47,7 @@
       color: #1C1C1C;
     }
     .hero-bg {
-      background: linear-gradient(rgba(28, 28, 28, 0.65), rgba(28, 28, 28, 0.65)), url('imagerestodeschamps/imagedefong.jpg');
+      background: linear-gradient(rgba(28, 28, 28, 0.65), rgba(28, 28, 28, 0.65)), url('imagerestodeschamps/cadre3.jpg');
       background-size: cover;
       background-position: center;
     }
@@ -63,20 +63,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       
       <!-- Logo -->
-      <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-full bg-brand-sage flex items-center justify-center text-white font-bold shadow-md transition-transform group-hover:scale-105">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-          </svg>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-lg font-bold tracking-tight text-brand-dark leading-tight">Le Restaurant</span>
-          <span class="text-xs font-medium tracking-widest text-brand-sage uppercase">des Champs</span>
-        </div>
+      <a href="#home" class="flex items-center group">
+        <img src="imagerestodeschamps/logo.png" alt="Logo Le Resto des Champs" class="h-12 w-auto object-contain">
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-muted">
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-800">
         <a href="#home" class="hover:text-brand-sage transition-colors">Accueil</a>
         <a href="#about" class="hover:text-brand-sage transition-colors">À propos</a>
         <a href="#services" class="hover:text-brand-sage transition-colors">Services</a>
@@ -86,7 +78,7 @@
       </nav>
 
       <!-- Right CTA Button -->
-      <div class="hidden md:flex items-center gap-4">
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-800">
         <a href="#reservation" class="bg-brand-sage hover:bg-brand-sage-dark text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
           <span>Réserver</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -125,7 +117,7 @@
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span>Ouvert 24h/24 à Cocody Angré (7ème tranche)</span>
       </div>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+      <h1 class="text-4xl sm:text-9xl lg:text-5xl font-bold tracking-tight text-white mb-6 leading-tight">
         L'espace gastronomique et de loisirs à Cocody
       </h1>
       <p class="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
@@ -152,7 +144,7 @@
         <!-- Images / Cadre photogénique -->
         <div class="relative">
           <div class="absolute -inset-4 bg-brand-sand/40 rounded-3xl -z-10 transform -rotate-2"></div>
-          <img src="imagerestodeschamps/accuei.jpg" alt="Le Restaurant des Champs Cadre" class="rounded-2xl shadow-xl w-full h-[450px] object-cover" />
+          <img src="imagerestodeschamps/cadre3.jpg" alt="Le Restaurant des Champs Cadre" class="rounded-2xl shadow-xl w-full h-[450px] object-cover" />
           <div class="absolute -bottom-6 -right-6 bg-brand-sage text-white p-6 rounded-2xl shadow-lg hidden sm:block max-w-xs">
             <p class="text-xs uppercase tracking-widest font-semibold text-brand-beige mb-1">Ambiance unique</p>
             <p class="text-sm font-medium">Miroirs décoratifs, parapluies design et espaces verdoyants pour immortaliser vos moments.</p>
@@ -162,8 +154,8 @@
         <!-- Texte -->
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-sage bg-brand-beige px-3 py-1 rounded-full">À propos de nous</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-dark mt-4 mb-6">
-            Un havre de paix et de convivialité à Angré (7ème tranche)
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-6 tracking-tight">
+            Un havre de paix et de convivialité à <span class="text-gold italic"> Angré (7ème tranche)</span>
           </h2>
           <p class="text-brand-muted text-base sm:text-lg leading-relaxed mb-6">
             Situé au cœur de Cocody Angré 7ème tranche, <strong>Le Restaurant des Champs</strong> vous invite à vivre une expérience hors du commun. Plus qu'un simple restaurant, c'est un véritable espace de détente et de loisirs pensé pour votre bien-être.
@@ -265,9 +257,9 @@
         <div class="flex-grow">
           <div class="flex justify-between items-baseline mb-1">
             <h3 class="font-bold text-lg text-brand-dark">Riz Soumara Royal</h3>
-            <span class="font-extrabold text-brand-sage">6 500 FCFA</span>
+            <span class="font-extrabold text-brand-sage"></span>
           </div>
-          <p class="text-xs text-brand-muted leading-relaxed">Le plat traditionnel par excellence, préparé avec des ingrédients frais et une sauce parfumée aux notes locales.</p>
+          <p class="text-brand-muted max-w-xl mx-auto mt-2">Le plat traditionnel par excellence, préparé avec des ingrédients frais et une sauce parfumée aux notes locales.</p>
         </div>
       </div>
 
@@ -277,9 +269,9 @@
         <div class="flex-grow">
           <div class="flex justify-between items-baseline mb-1">
             <h3 class="font-bold text-lg text-brand-dark">Poulet Grillé des Champs</h3>
-            <span class="font-extrabold text-brand-sage">7 000 FCFA</span>
+            <span class="font-extrabold text-brand-sage"></span>
           </div>
-          <p class="text-xs text-brand-muted leading-relaxed">Poulet fermier mariné aux épices secrètes du chef, braisé à point et servi avec aloko ou attiéké.</p>
+          <p class="text-brand-muted max-w-xl mx-auto mt-2">Poulet fermier mariné aux épices secrètes du chef, braisé à point et servi avec aloko ou attiéké.</p>
         </div>
       </div>
 
@@ -289,9 +281,9 @@
         <div class="flex-grow">
           <div class="flex justify-between items-baseline mb-1">
             <h3 class="font-bold text-lg text-brand-dark">Cocktail Tropical Signature</h3>
-            <span class="font-extrabold text-brand-sage">3 500 FCFA</span>
+            <span class="font-extrabold text-brand-sage"></span>
           </div>
-          <p class="text-xs text-brand-muted leading-relaxed">Mélange rafraîchissant de fruits frais tropicaux, menthe et jus pressés maison.</p>
+          <p class="text-brand-muted max-w-xl mx-auto mt-2">Mélange rafraîchissant de fruits frais tropicaux, menthe et jus pressés maison.</p>
         </div>
       </div>
 
@@ -301,9 +293,9 @@
         <div class="flex-grow">
           <div class="flex justify-between items-baseline mb-1">
             <h3 class="font-bold text-lg text-brand-dark">Attiéké Poisson Braisé</h3>
-            <span class="font-extrabold text-brand-sage">8 000 FCFA</span>
+            <span class="font-extrabold text-brand-sage"></span>
           </div>
-          <p class="text-xs text-brand-muted leading-relaxed">Carpe fraîche du jour grillée au feu de bois, accompagnée d'attiéké fin et de crudités croquantes.</p>
+          <p class="text-brand-muted max-w-xl mx-auto mt-2">Carpe fraîche du jour grillée au feu de bois, accompagnée d'attiéké fin et de crudités croquantes.</p>
         </div>
       </div>
     </div>
@@ -362,8 +354,42 @@
           <h3 class="text-lg font-bold">Ambiance</h3>
         </div>
       </div>
-    </div>
+      <!-- Photo 5 -->
+      <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 bg-brand-sand">
+        <img src="imagerestodeschamps/aloco.jpg" alt="Cocktails" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-95 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
+          <p class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Bar & Loisirs</p>
+          <h3 class="text-lg font-bold">Alloco au boulet braisé</h3>
+        </div>
+      </div>
+      <!-- Photo 6 -->
+      <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 bg-brand-sand">
+        <img src="imagerestodeschamps/koctail2.jpg" alt="Cocktails" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-95 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
+          <p class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Bar & Loisirs</p>
+          <h3 class="text-lg font-bold">Cocktails</h3>
+        </div>
+      </div>
+      <!-- Photo 7 -->
+      <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 bg-brand-sand">
+        <img src="imagerestodeschamps/poulet.jpg" alt="Cocktails" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-95 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
+          <p class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Bar & Loisirs</p>
+          <h3 class="text-lg font-bold">Patte de boulet grillé</h3>
+        </div>
+      </div>
+      <!-- Photo 8 -->
+      <div class="group relative overflow-hidden rounded-2xl shadow-md h-80 bg-brand-sand">
+        <img src="imagerestodeschamps/viandebraiser.jpg" alt="Cocktails" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-95 sm:opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6 text-white">
+          <p class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Bar & Loisirs</p>
+          <h3 class="text-lg font-bold">Viande au salade</h3>
+        </div>
+      </div>
+       <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
   </section>
+   
 
   <!-- 7. SECTION CONTACT & RÉSERVATION -->
   <div id="contact" class="scroll-mt-28"></div>
